@@ -10,8 +10,7 @@ int main(int argc, char **argv)
         return e_failure;
     }
 
-    int operation_type = check_operation_type(argc, argv);
-
+    int operation_type = check_operation_type(argv);
     if(operation_type == e_encode)
     {
         printf("SUCCESS: Encoding operation selected\n");
