@@ -4,7 +4,7 @@
 /* Create an alias for unsigned int */
 typedef unsigned int uint;
 
-/* Define status for successful and failure operations */
+/* Define status for successful and failed operations */
 typedef enum
 {
     e_success,
