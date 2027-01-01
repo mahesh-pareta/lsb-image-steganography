@@ -4,6 +4,8 @@
 
 int main(int argc, char **argv)
 {
+    EncodeInfo encInfo;
+
     if(argc < 2)
     {
         fprintf(stderr, "ERROR: Missing operation argument\n");
@@ -15,7 +17,16 @@ int main(int argc, char **argv)
     {
         printf("SUCCESS: Encoding operation selected\n");
 
-        //
+        if(read_and_validate_encoding_args(argv, &encInfo) == e_success)
+        {
+            printf("SUCCESS: Encoding arguments validated\n");
+
+            //
+        }
+        else
+        {
+            e_failure;
+        }
     }
     else if(operation_type == e_decode)
     {
