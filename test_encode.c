@@ -21,7 +21,14 @@ int main(int argc, char **argv)
         {
             printf("SUCCESS: Encoding arguments validated\n");
 
-            //
+            if(do_encode(argv, &encInfo) == e_success)
+            {
+                printf("SUCCESS: Encoding completed successfully\n");
+            }
+            else
+            {
+                e_failure;
+            }
         }
         else
         {

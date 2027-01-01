@@ -56,8 +56,8 @@ Status read_and_validate_encoding_args(char **argv, EncodeInfo *encInfo)
 
             if(argv[4] == NULL)
             {
-                fprintf(stderr, "ERROR: Steganography file does not exist\n");
-                return e_failure;
+                encInfo->stego_image_fname = "default.bmp";
+                return e_success;
             }
             else if(strstr(argv[4], ".bmp") == NULL)
             {
@@ -66,6 +66,7 @@ Status read_and_validate_encoding_args(char **argv, EncodeInfo *encInfo)
             }
             else if(strstr(argv[4], ".bmp") != NULL)
             {
+                encInfo->stego_image_fname = argv[4];
                 return e_success;
             }
             else
@@ -82,4 +83,46 @@ Status read_and_validate_encoding_args(char **argv, EncodeInfo *encInfo)
     {
         e_failure;
     }
+}
+
+/* Perform the encoding */
+Status do_encode(char **argv, EncodeInfo *encInfo)
+{
+    if(open_files(argv, encInfo) == e_success)
+    {
+        printf("SUCCESS: Files open successfully\n");
+
+        //
+    }
+    else
+    {
+        return e_failure;
+    }
+}
+
+/* Open the files and initialize */
+Status open_files(char **argv, EncodeInfo *encInfo)
+{
+    encInfo->fptr_src_image = fopen(encInfo->src_image_fname, "r");
+    if(encInfo->fptr_src_image == NULL)
+    {
+        fprintf(stderr, "ERROR: Failed to open source file\n");
+        return e_failure;
+    } 
+
+    encInfo->fptr_secret_file = fopen(encInfo->secret_fname, "r");
+    if(encInfo->fptr_secret_file == NULL)
+    {
+        fprintf(stderr, "ERROR: Failed to open secret file\n");
+        return e_failure;
+    } 
+
+    encInfo->fptr_stego_image = fopen(encInfo->stego_image_fname, "w");
+    if(encInfo->fptr_stego_image == NULL)
+    {
+        fprintf(stderr, "ERROR: Failed to open steganography image file\n");
+        return e_failure;
+    }
+    
+    return e_success;
 }
